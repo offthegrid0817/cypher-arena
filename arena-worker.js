@@ -1,8 +1,8 @@
 // The build pins this client to the exact byte content of the phone home page.
 const scope=self.registration.scope
 const key='cypher-phone-'+new URL(scope).pathname+'-'
-const version=key+'7c70cd01b1541f'
-const integrity='sha256-fHDNAbFUH4Mf9S0hxEgU79hy9JjPbA9GW0fow5NCkRM='
+const version=key+'865e2d45b02711'
+const integrity='sha256-hl4tRbAnEY1WKVAjRpKK0eZZTievxAdczVC8XlFdM7g='
 async function seed(){
  const cache=await caches.open(version)
  // The page is usually in the browser HTTP cache. A stale or incomplete
