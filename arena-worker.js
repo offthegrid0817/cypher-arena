@@ -1,8 +1,8 @@
 // The build pins this client to the exact byte content of the phone home page.
 const scope=self.registration.scope
 const key='cypher-phone-'+new URL(scope).pathname+'-'
-const version=key+'7adac0b6c44ff4'
-const integrity='sha256-etrAtsRP9ENkqdfiYJT0Vb+Gn33eM84oyIBynaVCJHQ='
+const version=key+'7c70cd01b1541f'
+const integrity='sha256-fHDNAbFUH4Mf9S0hxEgU79hy9JjPbA9GW0fow5NCkRM='
 async function seed(){
  const cache=await caches.open(version)
  // The page is usually in the browser HTTP cache. A stale or incomplete
@@ -24,7 +24,7 @@ self.addEventListener('fetch',event=>{
  const u=new URL(r.url)
  const file=u.pathname.slice(new URL(scope).pathname.length)
  const page=r.mode==='navigate'&&(file===''||file==='index.html')
- if(!page&&!/^(img|audio)\/[a-z0-9-]+\.(webp|mp3)$/i.test(file))return
+ if(!page&&!/^(img|audio)\/[a-z0-9-]+\.(webp|mp3|json)$/i.test(file))return
  if(!page&&u.search)return
  event.respondWith((async()=>{
   const cache=await caches.open(version).catch(()=>null)
