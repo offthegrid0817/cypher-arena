@@ -29,3 +29,9 @@ https://opengameart.org/content/female-rpg-voice-starter-pack
 https://creativecommons.org/publicdomain/zero/1.0/
 
 上述署名仅标识素材来源。战斗角色由游戏独立设定，录音与界面中的艺名无关。
+
+角色对白
+
+19 组游戏原创中文台词，共 266 句。按战局事件触发，配音为合成表演，不使用艺人声纹、采样或歌词。语音渲染使用 Kokoro-82M v1.1 zh 的普通话音色，由 sherpa-onnx 在本地离线合成，分句调整节奏，经过均衡、动态处理和混响后编码。
+https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh
+https://k2-fsa.github.io/sherpa/onnx/tts/all/Chinese-English/kokoro-multi-lang-v1_1.html
