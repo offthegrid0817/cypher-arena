@@ -1,0 +1,31 @@
+声场对决  ·  城塞与围城
+Original score and arrangement. 48 bars, D minor, 104 BPM.
+Orchestral recordings from Versilian Studios Chamber Orchestra 2 Community Edition, CC0.
+https://versilian-studios.com/vsco-community/
+https://github.com/sgossner/VSCO-2-CE
+https://creativecommons.org/publicdomain/zero/1.0/
+
+战斗人声
+
+以下发力、呼吸和受击短声来自独立表演者的录音。游戏按角色及动作选用不同片段，保留录音的音高和语速。剪辑包括切分、裁剪、均衡、音量匹配、淡入淡出和 MP3 编码。
+
+VoiceBosch · SoundBiter
+EFFORT SOUNDS (Male) 和 DAMAGE SOUNDS (Male)
+https://opengameart.org/content/effort-sounds-male-audio-pack
+https://opengameart.org/content/damage-sounds-male-audio-pack
+原录音与改编声库 voice-arena.mp3 均采用 CC BY-SA 4.0
+https://creativecommons.org/licenses/by-sa/4.0/
+
+kurt · Soldier Voice Acting
+取自 battlecries.ogg 的无台词部分和 wounded.ogg
+https://opengameart.org/content/soldier-voice-acting
+原录音与改编声库 voice-guard.mp3 采用 CC BY 3.0
+https://creativecommons.org/licenses/by/3.0/
+
+Cici Fyre / cicifyre · Female RPG Voice Starter Pack
+选用 Type 3 的发力、跳跃和受击片段
+https://opengameart.org/content/female-rpg-voice-starter-pack
+原录音及剪辑 voice-scout.mp3 采用 CC0 1.0
+https://creativecommons.org/publicdomain/zero/1.0/
+
+上述署名仅标识素材来源。战斗角色由游戏独立设定，录音与界面中的艺名无关。
