@@ -1,8 +1,9 @@
 // The build pins this client to the exact byte content of the phone home page.
 const scope=self.registration.scope
 const key='cypher-phone-'+new URL(scope).pathname+'-'
-const version=key+'865e2d45b02711'
-const integrity='sha256-hl4tRbAnEY1WKVAjRpKK0eZZTievxAdczVC8XlFdM7g='
+const version=key+'1aaeaea8421fd0'
+const integrity='sha256-Gq6uqEIf0Kb103oNyeIMFMpz1Kuk43hhRg6eTwA9bak='
+const extras=['manifest.json','touch.png','audio/CREDITS.txt']
 async function seed(){
  const cache=await caches.open(version)
  // The page is usually in the browser HTTP cache. A stale or incomplete
@@ -18,13 +19,29 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
  for(const name of await caches.keys())if(name.startsWith(key)&&name!==version)await caches.delete(name)
  await self.clients.claim()
 })()))
+// These small, optional launcher resources and the attribution should
+// never hold up activation or another navigation, even on a slow network.
+self.addEventListener('message',event=>{
+ if(event.data!=='launcher'||!event.source?.url?.startsWith(scope))return
+ // Only an active worker with a complete entry can answer this handshake.
+ event.source.postMessage({kind:'cypher-release',id:'f1c513579965b746'})
+ event.waitUntil((async()=>{
+  const cache=await caches.open(version)
+  await Promise.allSettled(extras.map(async file=>{
+   const url=new URL(file,scope)
+   if(await cache.match(url))return
+   const response=await fetch(url,{mode:'same-origin',redirect:'error',cache:'no-cache'})
+   if(response.status===200)await cache.put(url,response)
+  }))
+ })().catch(()=>{}))
+})
 self.addEventListener('fetch',event=>{
  const r=event.request
  if(r.method!=='GET'||!r.url.startsWith(scope)||r.headers.has('range'))return
  const u=new URL(r.url)
  const file=u.pathname.slice(new URL(scope).pathname.length)
  const page=r.mode==='navigate'&&(file===''||file==='index.html')
- if(!page&&!/^(img|audio)\/[a-z0-9-]+\.(webp|mp3|json)$/i.test(file))return
+ if(!page&&!extras.includes(file)&&!/^(img|audio)\/[a-z0-9-]+\.(webp|mp3|json)$/i.test(file))return
  if(!page&&u.search)return
  event.respondWith((async()=>{
   const cache=await caches.open(version).catch(()=>null)
@@ -32,7 +49,7 @@ self.addEventListener('fetch',event=>{
   if(hit)return hit
   // Optional music and portraits may not have been requested before
   // connectivity was lost. Return an ordinary unavailable response.
-  const response=await fetch(r).catch(()=>new Response(null,{status:503,statusText:'Offline'}))
+  const response=await fetch(r,{cache:'no-cache'}).catch(()=>new Response(null,{status:503,statusText:'Offline'}))
   if(!page&&cache&&response.status===200&&response.type==='basic'){
    const copy=response.clone()
    event.waitUntil(cache.put(r,copy).catch(()=>{}))

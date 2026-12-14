@@ -1,5 +1,6 @@
 声场对决  ·  城塞与围城
 Original score and arrangement. 48 bars, D minor, 104 BPM.
+《归城》胜利与败北，原创新编两段，每段 6 秒，收录在 cadence.mp3。
 Orchestral recordings from Versilian Studios Chamber Orchestra 2 Community Edition, CC0.
 https://versilian-studios.com/vsco-community/
 https://github.com/sgossner/VSCO-2-CE
@@ -32,6 +33,25 @@ https://creativecommons.org/publicdomain/zero/1.0/
 
 角色对白
 
-19 组原创英文战斗对白，共 266 句，配中文字幕。对白由本地 Qwen3-TTS CustomVoice 预设音色合成，经过均衡、动态处理和混响，不使用艺人声纹、采样或歌词。
+23 组原创英文战斗对白，共 322 句，配中文字幕。对白由本地 Qwen3-TTS CustomVoice 预设音色合成，经过均衡、动态处理和混响，不使用艺人声纹、采样或歌词。
+https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
+https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit
+
+脚步与击中声  ·  field.mp3
+
+选用以下 CC0 录音素材，做了裁剪、调速、均衡、叠录及响度匹配。击中声还会在游戏中叠加每名角色自己的合成声部。
+Fantozzi、qubodup · Grass, Sand & Stone
+https://opengameart.org/content/fantozzis-footsteps-grasssand-stone
+HaelDB · Footsteps Leather, Cloth, Armor
+https://opengameart.org/node/6197
+Peludo · Water Splash and Sand Footsteps
+https://opengameart.org/content/water-splash-and-sand-footsteps
+Delta12 Studio · RPG Sound Effect Pack
+https://opengameart.org/content/rpg-sound-effect-pack
+https://creativecommons.org/publicdomain/zero/1.0/
+
+英文战场播报 · herald.mp3
+
+32 条独立制作的英语播报，使用 Qwen3-TTS CustomVoice 的 Ryan 预设合成。逐条选取、修剪、均衡、动态处理与混响。战报的低鼓与和声提示由游戏实时合成。
 https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-CustomVoice
 https://huggingface.co/mlx-community/Qwen3-TTS-12Hz-1.7B-CustomVoice-4bit
