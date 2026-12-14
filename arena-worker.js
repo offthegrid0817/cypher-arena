@@ -1,8 +1,8 @@
 // The build pins this client to the exact byte content of the phone home page.
 const scope=self.registration.scope
 const key='cypher-phone-'+new URL(scope).pathname+'-'
-const version=key+'5882929a4af33c'
-const integrity='sha256-WIKSmkrzPDQRVByAGEK9UKv97ZWIYZ8eLpB2rjXd5ZU='
+const version=key+'519fb911ec642e'
+const integrity='sha256-UZ+5EexkLu+7kaTi7fekTNoast9OKwqAm+Q6BK2jjGw='
 const extras=['manifest.json','touch.png','audio/CREDITS.txt']
 async function seed(){
  const cache=await caches.open(version)
@@ -25,7 +25,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('message',event=>{
  if(event.data!=='launcher'||!event.source?.url?.startsWith(scope))return
  // Only an active worker with a complete entry can answer this handshake.
- event.source.postMessage({kind:'cypher-release',id:'269cccb6b319c938'})
+ event.source.postMessage({kind:'cypher-release',id:'607053b2cb125b8e'})
  event.waitUntil((async()=>{
   const cache=await caches.open(version)
   await Promise.allSettled(extras.map(async file=>{
