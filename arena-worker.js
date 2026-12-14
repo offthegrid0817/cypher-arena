@@ -1,8 +1,8 @@
 // The build pins this client to the exact byte content of the phone home page.
 const scope=self.registration.scope
 const key='cypher-phone-'+new URL(scope).pathname+'-'
-const version=key+'1aaeaea8421fd0'
-const integrity='sha256-Gq6uqEIf0Kb103oNyeIMFMpz1Kuk43hhRg6eTwA9bak='
+const version=key+'5882929a4af33c'
+const integrity='sha256-WIKSmkrzPDQRVByAGEK9UKv97ZWIYZ8eLpB2rjXd5ZU='
 const extras=['manifest.json','touch.png','audio/CREDITS.txt']
 async function seed(){
  const cache=await caches.open(version)
@@ -11,6 +11,7 @@ async function seed(){
  const read=cache=>fetch(scope,{mode:'same-origin',cache,integrity,redirect:'error'})
  const response=await read('force-cache').catch(()=>read('reload'))
  if(response.status!==200||!(response.headers.get('content-type')||'').includes('text/html'))throw Error('Mobile page unavailable')
+ /* pinned phone assets */
  await cache.put(scope,response)
  await self.skipWaiting()
 }
@@ -24,7 +25,7 @@ self.addEventListener('activate',event=>event.waitUntil((async()=>{
 self.addEventListener('message',event=>{
  if(event.data!=='launcher'||!event.source?.url?.startsWith(scope))return
  // Only an active worker with a complete entry can answer this handshake.
- event.source.postMessage({kind:'cypher-release',id:'f1c513579965b746'})
+ event.source.postMessage({kind:'cypher-release',id:'269cccb6b319c938'})
  event.waitUntil((async()=>{
   const cache=await caches.open(version)
   await Promise.allSettled(extras.map(async file=>{
